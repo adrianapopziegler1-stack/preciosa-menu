@@ -3,41 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Preciosa — Meniu Mic Dejun Interactiv & Macro AR</title>
+  <title>Preciosa — Meniu Interactiv & 3D AR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Google Model-Viewer pentru 3D & AR nativ pe iOS si Android -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
   <style>
     :root {
-      --bg: #0f0e0d;
-      --surface: #1a1816;
-      --surface-2: #24211e;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f6f3ee;
+      --bg: #11100f;
+      --surface: #1b1917;
+      --surface-2: #25221f;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f2eb;
       --muted: #a69f95;
-      --gold: #d4a853;
-      --gold-soft: rgba(212, 168, 83, 0.16);
-      --fitness: #34d399;
-      --fitness-soft: rgba(52, 211, 153, 0.16);
-      --protein: #38bdf8;
-      --carbs: #fbbf24;
-      --fat: #f87171;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding-bottom: 110px;
+      padding-bottom: 48px;
     }
 
-    .app {
-      width: 100%;
-      max-width: 480px;
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
       padding: 16px;
     }
 
@@ -46,70 +55,84 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 0 16px;
+      padding: 8px 0 18px;
       border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
+
     .brand h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 30px;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--gold);
+      letter-spacing: 0.04em;
+      color: var(--text);
       line-height: 1;
     }
-    .brand p {
+
+    .brand span {
+      display: block;
       font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 1.5px;
       text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
       margin-top: 4px;
     }
 
-    /* Fitness Toggle Switch */
-    .mode-switch {
+    /* Diet Mode Toggle */
+    .diet-toggle {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 8px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.25s ease;
     }
-    .mode-switch.active {
-      border-color: var(--fitness);
-      background: var(--fitness-soft);
+
+    .diet-toggle.active {
+      background: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.45);
     }
-    .mode-switch span {
+
+    .diet-toggle-label {
       font-size: 12px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--muted);
     }
-    .switch-pill {
+
+    .diet-toggle.active .diet-toggle-label {
+      color: var(--green);
+    }
+
+    .switch {
       width: 34px;
-      height: 20px;
-      background: #3a3530;
+      height: 18px;
+      background: #33302c;
       border-radius: 999px;
       position: relative;
-      transition: 0.25s;
+      transition: background 0.25s ease;
     }
-    .mode-switch.active .switch-pill {
-      background: var(--fitness);
-    }
-    .switch-pill::after {
+
+    .switch::after {
       content: '';
       position: absolute;
       width: 14px;
       height: 14px;
-      background: #fff;
       border-radius: 50%;
-      top: 3px;
-      left: 3px;
-      transition: 0.25s;
+      background: #fff;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.25s ease;
     }
-    .mode-switch.active .switch-pill::after {
-      transform: translateX(14px);
+
+    .diet-toggle.active .switch {
+      background: var(--green);
+    }
+
+    .diet-toggle.active .switch::after {
+      transform: translateX(16px);
     }
 
     /* Dish Selector Tabs */
@@ -117,733 +140,672 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 14px 0;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
-    .dish-tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
+
+    .dish-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dish-tab {
       flex: 0 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--text);
+      transition: all 0.2s ease;
     }
 
-    /* Interactive Stage (2.5D Plate + Hotspots) */
-    .stage-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.6;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #141210;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      perspective: 900px;
+    .dish-tab.active {
+      background: var(--gold-soft);
+      border-color: rgba(212, 175, 55, 0.5);
+      color: var(--gold);
     }
-    .plate-img {
+
+    /* Stage 3D / Photo */
+    .stage-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #2a2622 0%, #161412 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      height: 340px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      display: block;
+    }
+
+    .fallback-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.15s ease-out;
-      display: block;
-    }
-    .stage-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,14,13,0.92) 0%, rgba(15,14,13,0.15) 45%, rgba(15,14,13,0.3) 100%);
-      pointer-events: none;
+      display: none;
     }
 
-    /* Top Badges inside Stage */
-    .stage-top-bar {
+    .view-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 5;
-    }
-    .pill-badge {
-      background: rgba(15, 14, 13, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 6px 11px;
-      border-radius: 999px;
+      background: rgba(17, 16, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 11px;
       font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
       display: flex;
       align-items: center;
       gap: 6px;
+      z-index: 5;
     }
+
     .dot-live {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--fitness);
-      box-shadow: 0 0 8px var(--fitness);
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
     }
 
-    /* Ingredient Hotspots */
-    .hotspot {
+    .photo-toggle-btn {
       position: absolute;
-      transform: translate(-50%, -50%);
-      z-index: 6;
-      cursor: pointer;
-    }
-    .hotspot-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(212, 168, 83, 0.95);
-      border: 2px solid #fff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      top: 12px;
+      right: 12px;
+      background: rgba(17, 16, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 11px;
-      font-weight: 700;
-      color: #000;
-      animation: pulse 2.2s infinite;
-    }
-    body.fitness-mode .hotspot-dot {
-      background: var(--fitness);
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
-      70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
-    }
-
-    .hotspot-card {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.95);
-      min-width: 145px;
-      max-width: 185px;
-      background: rgba(18, 17, 16, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 8px 10px;
-      color: #fff;
-      pointer-events: none;
-      opacity: 0;
-      transition: all 0.22s ease;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
-    }
-    .hotspot.open .hotspot-card,
-    .hotspot-card.always-visible {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-    }
-    .hotspot-card.align-left { left: 0; transform: translateX(-12%) scale(1); }
-    .hotspot-card.align-right { left: auto; right: 0; transform: translateX(12%) scale(1); }
-
-    .hc-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    body.fitness-mode .hc-title { color: var(--fitness); }
-    .hc-sub {
-      font-size: 10.5px;
-      color: #e5e0d8;
-      margin-top: 3px;
-      line-height: 1.3;
-    }
-    .hc-macros {
-      display: flex;
-      gap: 6px;
-      margin-top: 5px;
-      padding-top: 4px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      font-size: 10px;
       font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 5;
     }
 
-    /* Bottom Dish Info inside Stage */
-    .stage-bottom {
+    /* Custom AR Button inside model-viewer */
+    .ar-cta-btn {
       position: absolute;
       bottom: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 5;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-    .dish-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.05;
-    }
-    .dish-desc {
-      font-size: 12px;
-      color: #d6cfc5;
-      margin-top: 4px;
-      max-width: 260px;
-    }
-    .dish-price {
-      background: var(--gold);
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
       color: #141210;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
-
-    /* Fitness / Macro Panel */
-    .macro-card {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      transition: 0.25s;
-    }
-    body.fitness-mode .macro-card {
-      border-color: rgba(52, 211, 153, 0.45);
-      box-shadow: 0 0 25px rgba(52, 211, 153, 0.08);
-    }
-    .macro-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .macro-header h3 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-    }
-    .total-kcal {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .total-kcal span {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .macro-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .macro-box {
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-    }
-    .macro-box .val {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .macro-box .lbl {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .macro-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: #2b2723;
-      overflow: hidden;
-      display: flex;
-      margin-top: 12px;
-    }
-    .bar-p { background: var(--protein); transition: width 0.3s; }
-    .bar-c { background: var(--carbs); transition: width 0.3s; }
-    .bar-f { background: var(--fat); transition: width 0.3s; }
-
-    /* Customizer / Diet Modifiers */
-    .modifiers {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-    }
-    .modifiers h3 {
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .mod-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .mod-chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.2s;
-    }
-    .mod-chip.active {
-      background: var(--fitness-soft);
-      border-color: var(--fitness);
-      color: var(--fitness);
-      font-weight: 600;
-    }
-
-    /* Sticky Bottom Action Bar */
-    .bottom-cta {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 14, 13, 0.92);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: center;
-      z-index: 20;
-    }
-    .cta-inner {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      gap: 10px;
-    }
-    .btn-ar {
-      flex: 1;
-      background: linear-gradient(135deg, #d4a853, #b88935);
-      color: #12100e;
       border: none;
-      border-radius: 14px;
-      padding: 13px;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
+      letter-spacing: 0.02em;
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-    }
-    body.fitness-mode .btn-ar {
-      background: linear-gradient(135deg, #34d399, #10b981);
-    }
-    .btn-labels {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0 14px;
-      font-size: 12px;
-      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
       cursor: pointer;
+      white-space: nowrap;
+      z-index: 10;
     }
 
-    /* Modal AR Preview */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.85);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
+    .ar-cta-btn:active {
+      transform: translateX(-50%) scale(0.97);
     }
-    .modal.open { display: flex; }
-    .modal-box {
+
+    .ar-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin: -8px 0 16px;
+    }
+
+    /* Dish Info Card */
+    .info-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
-      max-width: 400px;
-      width: 100%;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .dish-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .dish-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .dish-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tag-pill {
+      background: var(--surface-2);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dish-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Ingredients Chips */
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .ingredients-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ing-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    .ing-chip span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Fitness / Diet Panel */
+    .diet-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    body.diet-mode .diet-panel {
+      display: block;
+    }
+
+    .diet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .diet-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kcal-badge {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .macros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .macro-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px;
       text-align: center;
     }
-    .modal-box h4 { font-size: 18px; margin-bottom: 8px; color: var(--gold); }
-    .modal-box p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
-    .modal-close {
+
+    .macro-val {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .macro-val.p { color: var(--blue); }
+    .macro-val.c { color: var(--amber); }
+    .macro-val.f { color: var(--rose); }
+
+    .macro-name {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Portion & Modifiers */
+    .modifiers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mod-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       background: var(--surface-2);
-      color: #fff;
       border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
       cursor: pointer;
+      font-size: 13px;
+    }
+
+    .mod-item input {
+      accent-color: var(--green);
+      width: 16px;
+      height: 16px;
+    }
+
+    .mod-impact {
+      font-size: 11px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-
-<div class="app">
-  <header>
-    <div class="brand">
-      <h1>Preciosa</h1>
-      <p>Meniu Mic Dejun · 08:00 - 12:00</p>
-    </div>
-
-    <button class="mode-switch" id="fitnessToggle" onclick="toggleFitnessMode()">
-      <span id="modeLabel">Mod Sală</span>
-      <div class="switch-pill"></div>
-    </button>
-  </header>
-
-  <!-- Selector Preparate -->
-  <div class="dish-tabs" id="dishTabs"></div>
-
-  <!-- Scena Interactivă cu Etichete -->
-  <div class="stage-wrapper" id="stage">
-    <img id="plateImg" class="plate-img" src="" alt="Preparat Preciosa" />
-    <div class="stage-overlay"></div>
-
-    <div class="stage-top-bar">
-      <div class="pill-badge">
-        <div class="dot-live"></div>
-        <span id="badgeModeText">Ingrediente & Beneficii</span>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>PRECIOSA</h1>
+        <span>Meniu Interactiv • 3D & AR</span>
       </div>
-      <div class="pill-badge" id="weightBadge">430g</div>
-    </div>
-
-    <!-- Aici se randează dinamic pin-urile pe farfurie -->
-    <div id="hotspotsLayer"></div>
-
-    <div class="stage-bottom">
-      <div>
-        <h2 class="dish-title" id="dishTitle">Omletă Preciosa</h2>
-        <p class="dish-desc" id="dishDesc">Lipie, ouă, cârnat, roșii cherry, ceapă verde, mozzarella</p>
-      </div>
-      <div class="dish-price" id="dishPrice">32 lei</div>
-    </div>
-  </div>
-
-  <!-- Sumar Kcal & Macro-nutrienți -->
-  <div class="macro-card">
-    <div class="macro-header">
-      <h3>Valori Nutriționale / Porție</h3>
-      <div class="total-kcal"><strong id="totalKcal">640</strong> <span>kcal</span></div>
-    </div>
-
-    <div class="macro-grid">
-      <div class="macro-box">
-        <div class="val" style="color: var(--protein);" id="totalP">34g</div>
-        <div class="lbl">Proteine</div>
-      </div>
-      <div class="macro-box">
-        <div class="val" style="color: var(--carbs);" id="totalC">38g</div>
-        <div class="lbl">Carbs</div>
-      </div>
-      <div class="macro-box">
-        <div class="val" style="color: var(--fat);" id="totalF">38g</div>
-        <div class="lbl">Grăsimi</div>
-      </div>
-      <div class="macro-box">
-        <div class="val" id="totalG">430g</div>
-        <div class="lbl">Gramaj</div>
-      </div>
-    </div>
-
-    <div class="macro-bar">
-      <div class="bar-p" id="barP" style="width: 25%"></div>
-      <div class="bar-c" id="barC" style="width: 28%"></div>
-      <div class="bar-f" id="barF" style="width: 47%"></div>
-    </div>
-  </div>
-
-  <!-- Ajustări pentru Dietă / Sală -->
-  <div class="modifiers">
-    <h3>Personalizează porția (recalculare automată kcal):</h3>
-    <div class="mod-list" id="modList"></div>
-  </div>
-</div>
-
-<!-- Bară fixă jos -->
-<div class="bottom-cta">
-  <div class="cta-inner">
-    <button class="btn-labels" onclick="toggleAllLabels()" id="btnLabels">Ascunde etichete</button>
-    <button class="btn-ar" onclick="openARModal()">
-      <span>📷 Vezi farfuria pe masă (AR)</span>
-    </button>
-  </div>
-</div>
-
-<!-- Modal AR Info -->
-<div class="modal" id="arModal" onclick="closeARModal()">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <h4>Vizualizare AR pe masă</h4>
-    <p>
-      Pentru a proiecta această farfurie în mărime reală pe masa clientului, adaugă fișierele 3D (<code>.glb</code> și <code>.usdz</code>) în tag-ul <code><model-viewer></code> pentru preparatul selectat.
-    </p>
-    <button class="modal-close" onclick="closeARModal()">Am înțeles</button>
-  </div>
-</div>
-
-<script>
-  // BAZA DE DATE A MENIULUI PRECIOSA (datele și coordonatele pin-urilor pe fiecare poză)
-  const MENU_DATA = [
-    {
-      id: "preciosa",
-      name: "Omletă Preciosa",
-      price: "32 lei",
-      desc: "Lipie, ouă, cârnat, roșii cherry, ceapă verde, mozzarella",
-      image: "omleta-preciosa.jpg",
-      ingredients: [
-        { name: "3 Ouă + Mozzarella", grams: 190, kcal: 335, p: 27, c: 2, f: 24, benefit: "Proteine complete & calciu", x: 56, y: 55, align: "center" },
-        { name: "Lipie rumenită", grams: 60, kcal: 165, p: 5, c: 31, f: 2, benefit: "Energie rapidă dimineața", x: 75, y: 48, align: "right" },
-        { name: "Cârnat afumat", grams: 50, kcal: 115, p: 7, c: 1, f: 9, benefit: "Gust intens, fier & B12", x: 52, y: 42, align: "center" },
-        { name: "Ardei, castraveți & măsline", grams: 130, kcal: 45, p: 1, c: 6, f: 2, benefit: "Vitamina C & fibre", x: 25, y: 46, align: "left" }
-      ],
-      modifiers: [
-        { label: "Fără lipie (-165 kcal)", grams: -60, kcal: -165, p: -5, c: -31, f: -2 },
-        { label: "Extra 1 ou (+75 kcal)", grams: 50, kcal: 75, p: 6, c: 0.5, f: 5 },
-        { label: "Fără cârnat (-115 kcal)", grams: -50, kcal: -115, p: -7, c: -1, f: -9 }
-      ]
-    },
-    {
-      id: "taraneasca",
-      name: "Omletă țărănească",
-      price: "34 lei",
-      desc: "Ouă, ardei, ciuperci, ceapă verde, roșii, bacon, slăninuță",
-      image: "omleta-taraneasca.jpg",
-      ingredients: [
-        { name: "3 Ouă cu ciuperci & ardei", grams: 210, kcal: 255, p: 21, c: 6, f: 16, benefit: "Aminoacizi esențiali & fibre", x: 48, y: 54, align: "center" },
-        { name: "Slăninuță & bacon", grams: 65, kcal: 310, p: 8, c: 0, f: 31, benefit: "Sațietate ridicată (Keto)", x: 54, y: 34, align: "center" },
-        { name: "Brânză rasă", grams: 40, kcal: 105, p: 7, c: 1, f: 8, benefit: "Calciu & proteine", x: 74, y: 58, align: "right" },
-        { name: "Ceapă roșie", grams: 60, kcal: 24, p: 0.7, c: 5.5, f: 0.1, benefit: "Antioxidanți & quercetină", x: 24, y: 38, align: "left" }
-      ],
-      modifiers: [
-        { label: "Fără slăninuță (-310 kcal)", grams: -65, kcal: -310, p: -8, c: 0, f: -31 },
-        { label: "Extra brânză (+80 kcal)", grams: 30, kcal: 80, p: 5, c: 0.5, f: 6 },
-        { label: "Extra 1 ou (+75 kcal)", grams: 50, kcal: 75, p: 6, c: 0.5, f: 5 }
-      ]
-    },
-    {
-      id: "rustic",
-      name: "Mic dejun rustic",
-      price: "38 lei",
-      desc: "Cârnăciori, ouă, cartofi prăjiți, telemea rasă",
-      image: "mic-dejun-rustic.jpg",
-      ingredients: [
-        { name: "2 Ouă ochiuri", grams: 110, kcal: 175, p: 13, c: 1, f: 13, benefit: "Colină & proteine pure", x: 36, y: 46, align: "center" },
-        { name: "3 Cârnăciori", grams: 130, kcal: 360, p: 18, c: 2, f: 31, benefit: "Aport mare de proteine", x: 18, y: 54, align: "left" },
-        { name: "Cartofi prăjiți & telemea", grams: 200, kcal: 345, p: 9, c: 46, f: 14, benefit: "Carbohidrați & calciu", x: 68, y: 48, align: "right" },
-        { name: "Roșii proaspete", grams: 70, kcal: 14, p: 0.6, c: 3, f: 0.1, benefit: "Licopen & hidratare", x: 42, y: 74, align: "center" }
-      ],
-      modifiers: [
-        { label: "Jumătate porție cartofi (-140 kcal)", grams: -80, kcal: -140, p: -2, c: -22, f: -5 },
-        { label: "Fără cartofi, extra roșii (-260 kcal)", grams: -100, kcal: -260, p: -3, c: -40, f: -10 },
-        { label: "Extra 1 ou ochi (+85 kcal)", grams: 55, kcal: 85, p: 6.5, c: 0.5, f: 6.5 }
-      ]
-    },
-    {
-      id: "croissant",
-      name: "Croissant breakfast",
-      price: "38 lei",
-      desc: "Croissant, ouă, șuncă, cartofi",
-      image: "croissant-breakfast.jpg",
-      ingredients: [
-        { name: "Croissant cu ouă & cheddar", grams: 195, kcal: 440, p: 16, c: 39, f: 24, benefit: "Energie & proteine", x: 42, y: 42, align: "center" },
-        { name: "Șuncă la grătar", grams: 80, kcal: 115, p: 16, c: 1, f: 5, benefit: "Slabă în grăsimi, bogată în P", x: 30, y: 68, align: "left" },
-        { name: "Rosti de cartofi", grams: 100, kcal: 175, p: 2.5, c: 22, f: 8.5, benefit: "Carbohidrați complecși", x: 64, y: 62, align: "right" },
-        { name: "Spumă sfeclă & valeriană", grams: 45, kcal: 45, p: 1.5, c: 4, f: 2.5, benefit: "Antioxidanți & fier", x: 76, y: 40, align: "right" }
-      ],
-      modifiers: [
-        { label: "Fără rosti de cartofi (-175 kcal)", grams: -100, kcal: -175, p: -2.5, c: -22, f: -8.5 },
-        { label: "Extra șuncă la grătar (+70 kcal)", grams: 50, kcal: 70, p: 10, c: 0.5, f: 3 }
-      ]
-    }
-  ];
-
-  let currentDishIndex = 0;
-  let fitnessMode = false;
-  let showAllLabels = true;
-  let activeModifiers = new Set();
-
-  function init() {
-    renderTabs();
-    selectDish(0);
-    setupParallax();
-  }
-
-  function renderTabs() {
-    const tabsEl = document.getElementById("dishTabs");
-    tabsEl.innerHTML = MENU_DATA.map((d, idx) => `
-      <button class="tab-btn ${idx === currentDishIndex ? 'active' : ''}" onclick="selectDish(${idx})">
-        ${d.name}
+      <button id="dietToggleBtn" class="diet-toggle" type="button" aria-pressed="false">
+        <span class="diet-toggle-label">Sală / Diet</span>
+        <span class="switch"></span>
       </button>
-    `).join("");
-  }
+    </header>
 
-  function selectDish(index) {
-    currentDishIndex = index;
-    activeModifiers.clear();
-    renderTabs();
-    renderDish();
-  }
+    <!-- Selector Preparate -->
+    <div class="dish-tabs" id="dishTabs"></div>
 
-  function toggleFitnessMode() {
-    fitnessMode = !fitnessMode;
-    document.body.classList.toggle("fitness-mode", fitnessMode);
-    document.getElementById("fitnessToggle").classList.toggle("active", fitnessMode);
-    document.getElementById("badgeModeText").textContent = fitnessMode
-      ? "Mod Sală · Gramaj & Macro Live"
-      : "Ingrediente & Beneficii";
-    renderHotspots();
-  }
+    <!-- Scena 3D / AR -->
+    <div class="stage-card">
+      <div class="view-badge" id="viewBadge">
+        <span class="dot-live"></span>
+        <span id="badgeText">Model 3D Interactiv</span>
+      </div>
+      <button type="button" class="photo-toggle-btn" id="togglePhotoBtn">Vezi foto</button>
 
-  function toggleAllLabels() {
-    showAllLabels = !showAllLabels;
-    document.getElementById("btnLabels").textContent = showAllLabels ? "Ascunde etichete" : "Arată etichete";
-    renderHotspots();
-  }
+      <model-viewer
+        id="dishViewer"
+        src="croissant-breakfast.glb"
+        poster="croissant-breakfast.jpeg"
+        alt="Preparat Preciosa 3D"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-scale="fixed"
+        camera-controls
+        auto-rotate
+        rotation-per-second="18deg"
+        shadow-intensity="1.1"
+        shadow-softness="0.8"
+        exposure="1.05"
+        environment-image="neutral"
+        camera-orbit="0deg 58deg auto"
+      >
+        <button slot="ar-button" class="ar-cta-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          Vezi farfuria pe masă (AR)
+        </button>
+      </model-viewer>
 
-  function renderDish() {
-    const dish = MENU_DATA[currentDishIndex];
-    document.getElementById("plateImg").src = dish.image;
-    document.getElementById("dishTitle").textContent = dish.name;
-    document.getElementById("dishDesc").textContent = dish.desc;
-    document.getElementById("dishPrice").textContent = dish.price;
+      <img id="fallbackPhoto" class="fallback-photo" src="croissant-breakfast.jpeg" alt="Fotografie preparat" />
+    </div>
+    <p class="ar-hint" id="arHint">Rotește preparatul cu degetul • Apasă „Vezi farfuria pe masă” pentru camera AR</p>
 
-    renderHotspots();
-    renderModifiers();
-    recalculateTotals();
-  }
+    <!-- Detalii Preparat -->
+    <div class="info-card">
+      <div class="dish-header">
+        <h2 class="dish-title" id="dishTitle">Croissant Breakfast</h2>
+        <div class="dish-price" id="dishPrice">38 lei</div>
+      </div>
+      <div class="dish-meta">
+        <span class="tag-pill" id="dishWeight">360 g</span>
+        <span id="dishBaseKcal">690 kcal</span>
+      </div>
+      <p class="dish-desc" id="dishDesc"></p>
 
-  function renderHotspots() {
-    const dish = MENU_DATA[currentDishIndex];
-    const layer = document.getElementById("hotspotsLayer");
+      <div class="section-label">Ingrediente & gramaje</div>
+      <div class="ingredients-list" id="ingredientsList"></div>
+    </div>
 
-    layer.innerHTML = dish.ingredients.map((ing, i) => `
-      <div class="hotspot" style="left: ${ing.x}%; top: ${ing.y}%;" onclick="this.classList.toggle('open')">
-        <div class="hotspot-dot">${i + 1}</div>
-        <div class="hotspot-card ${showAllLabels ? 'always-visible' : ''} align-${ing.align}">
-          <div class="hc-title">
-            <span>${ing.name}</span>
-            ${fitnessMode ? `<span>${ing.grams}g</span>` : ''}
-          </div>
-          ${fitnessMode
-            ? `<div class="hc-macros">
-                 <span style="color:#fff">${ing.kcal} kcal</span>
-                 <span style="color:var(--protein)">${ing.p}P</span>
-                 <span style="color:var(--carbs)">${ing.c}C</span>
-                 <span style="color:var(--fat)">${ing.f}G</span>
-               </div>`
-            : `<div class="hc-sub">${ing.benefit}</div>`
-          }
+    <!-- Panou Sală / Diet Mode -->
+    <div class="diet-panel">
+      <div class="diet-header">
+        <div class="diet-title">⚡ Valori Nutriționale & Personalizare</div>
+        <div class="kcal-badge" id="calcKcal">690 kcal</div>
+      </div>
+
+      <div class="macros-grid">
+        <div class="macro-box">
+          <div class="macro-val p" id="calcProt">31 g</div>
+          <div class="macro-name">Proteine</div>
+        </div>
+        <div class="macro-box">
+          <div class="macro-val c" id="calcCarb">44 g</div>
+          <div class="macro-name">Carbohidrați</div>
+        </div>
+        <div class="macro-box">
+          <div class="macro-val f" id="calcFat">42 g</div>
+          <div class="macro-name">Grăsimi</div>
         </div>
       </div>
-    `).join("");
-  }
 
-  function renderModifiers() {
-    const dish = MENU_DATA[currentDishIndex];
-    const modList = document.getElementById("modList");
-    modList.innerHTML = dish.modifiers.map((m, idx) => `
-      <button class="mod-chip ${activeModifiers.has(idx) ? 'active' : ''}" onclick="toggleModifier(${idx})">
-        ${activeModifiers.has(idx) ? '✓' : '+'} ${m.label}
-      </button>
-    `).join("");
-  }
+      <div class="section-label">Ajustează porția (recalculare live)</div>
+      <div class="modifiers-list" id="modifiersList"></div>
+    </div>
+  </div>
 
-  function toggleModifier(idx) {
-    if (activeModifiers.has(idx)) {
-      activeModifiers.delete(idx);
-    } else {
-      activeModifiers.add(idx);
+  <script>
+    const MENU = [
+      {
+        id: 'croissant-breakfast',
+        name: 'Croissant Breakfast',
+        price: 38,
+        weight: 360,
+        kcal: 690,
+        protein: 31,
+        carbs: 44,
+        fat: 42,
+        glb: 'croissant-breakfast.glb',
+        img: 'croissant-breakfast.jpeg',
+        desc: 'Croissant proaspăt cu unt umplut cu omletă cremoasă și roșii cherry, servit alături de șuncă presată rumenită la grătar, spumă fină de brânză și salată valeriană.',
+        ingredients: [
+          { name: 'Croissant cu unt', grams: '95g' },
+          { name: 'Omletă din 2 ouă', grams: '110g' },
+          { name: 'Șuncă la grătar', grams: '75g' },
+          { name: 'Spumă brânză & sos', grams: '40g' },
+          { name: 'Roșii cherry & valeriană', grams: '40g' }
+        ],
+        modifiers: [
+          { label: 'Fără sos olandez / spumă brânză', kcal: -140, p: -2, c: -2, f: -14, w: -35 },
+          { label: '+1 Ou extra (omletă)', kcal: 80, p: 7, c: 1, f: 5, w: 55 },
+          { label: 'Fără croissant (varianta Low-Carb)', kcal: -320, p: -7, c: -38, f: -16, w: -95 }
+        ]
+      },
+      {
+        id: 'omleta-preciosa',
+        name: 'Omletă Preciosa',
+        price: 34,
+        weight: 340,
+        kcal: 610,
+        protein: 34,
+        carbs: 28,
+        fat: 39,
+        glb: 'omleta-preciosa.glb',
+        img: 'omleta-preciosa.jpeg',
+        desc: 'Omletă pufoasă din 3 ouă de casă, brânză maturată rasă, prosciutto crudo, roșii cherry coapte, rucola proaspătă și pâine artizanală prăjită.',
+        ingredients: [
+          { name: 'Ouă de casă (3 buc)', grams: '165g' },
+          { name: 'Prosciutto crudo', grams: '45g' },
+          { name: 'Brânză maturată', grams: '40g' },
+          { name: 'Pâine artizanală', grams: '50g' },
+          { name: 'Roșii cherry & verdețuri', grams: '40g' }
+        ],
+        modifiers: [
+          { label: 'Fără pâine artizanală', kcal: -130, p: -4, c: -24, f: -1, w: -50 },
+          { label: 'Doar albușuri (4 albușuri)', kcal: -150, p: 2, c: 0, f: -16, w: -20 },
+          { label: '+30g Prosciutto extra', kcal: 75, p: 8, c: 0, f: 5, w: 30 }
+        ]
+      },
+      {
+        id: 'omleta-taraneasca',
+        name: 'Omletă Țărănească',
+        price: 32,
+        weight: 380,
+        kcal: 740,
+        protein: 36,
+        carbs: 34,
+        fat: 50,
+        glb: 'omleta-taraneasca.glb',
+        img: 'omleta-taraneasca.jpeg',
+        desc: 'Rețetă tradițională sățioasă din 3 ouă, bacon crocant, cârnăciori afumați, ceapă roșie caramelizată, ardei gras și telemea proaspătă.',
+        ingredients: [
+          { name: 'Ouă (3 buc)', grams: '165g' },
+          { name: 'Bacon & cârnăciori', grams: '85g' },
+          { name: 'Telemea de vacă', grams: '45g' },
+          { name: 'Ceapă roșie & ardei', grams: '45g' },
+          { name: 'Pâine de casă', grams: '40g' }
+        ],
+        modifiers: [
+          { label: 'Fără pâine de casă', kcal: -110, p: -3, c: -21, f: -1, w: -40 },
+          { label: 'Fără telemea', kcal: -115, p: -7, c: -1, f: -9, w: -45 }
+        ]
+      },
+      {
+        id: 'mic-dejun-rustic',
+        name: 'Mic Dejun Rustic',
+        price: 36,
+        weight: 410,
+        kcal: 820,
+        protein: 38,
+        carbs: 48,
+        fat: 52,
+        glb: 'mic-dejun-rustic.glb',
+        img: 'mic-dejun-rustic.jpeg',
+        desc: 'Platou complet cu ochiuri la tigaie, cârnăciori de casă rumeniți, cartofi prăjiți aurii, roșii proaspete și telemea rasă.',
+        ingredients: [
+          { name: 'Ouă ochiuri (2 buc)', grams: '110g' },
+          { name: 'Cârnăciori de casă', grams: '100g' },
+          { name: 'Cartofi prăjiți', grams: '110g' },
+          { name: 'Roșii proaspete', grams: '60g' },
+          { name: 'Telemea rasă', grams: '30g' }
+        ],
+        modifiers: [
+          { label: 'Fără cartofi prăjiți (înlocuit cu roșii)', kcal: -290, p: -3, c: -36, f: -14, w: -50 },
+          { label: '+1 Ou ochi extra', kcal: 90, p: 6, c: 1, f: 7, w: 55 }
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    let forcePhoto = false;
+    let activeMods = new Set();
+
+    const tabsEl = document.getElementById('dishTabs');
+    const viewerEl = document.getElementById('dishViewer');
+    const photoEl = document.getElementById('fallbackPhoto');
+    const togglePhotoBtn = document.getElementById('togglePhotoBtn');
+    const badgeText = document.getElementById('badgeText');
+    const arHint = document.getElementById('arHint');
+
+    // Render Tabs
+    MENU.forEach((dish, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dish-tab' + (idx === 0 ? ' active' : '');
+      btn.textContent = dish.name;
+      btn.addEventListener('click', () => selectDish(idx));
+      tabsEl.appendChild(btn);
+    });
+
+    // Diet mode toggle
+    const dietToggleBtn = document.getElementById('dietToggleBtn');
+    dietToggleBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('diet-mode');
+      dietToggleBtn.classList.toggle('active', active);
+      dietToggleBtn.setAttribute('aria-pressed', active);
+    });
+
+    // Toggle 3D / Photo manually
+    togglePhotoBtn.addEventListener('click', () => {
+      forcePhoto = !forcePhoto;
+      updateStageMode(MENU[currentIndex]);
+    });
+
+    // Automatic fallback if .glb file doesn't exist yet on GitHub
+    viewerEl.addEventListener('error', () => {
+      showPhotoOnly(MENU[currentIndex], 'Fotografie preparat');
+    });
+
+    viewerEl.addEventListener('load', () => {
+      if (!forcePhoto) {
+        viewerEl.style.display = 'block';
+        photoEl.style.display = 'none';
+        badgeText.textContent = 'Model 3D Interactiv';
+        togglePhotoBtn.textContent = 'Vezi foto';
+        arHint.style.display = 'block';
+      }
+    });
+
+    function showPhotoOnly(dish, label) {
+      viewerEl.style.display = 'none';
+      photoEl.src = dish.img;
+      photoEl.style.display = 'block';
+      badgeText.textContent = label;
+      arHint.style.display = 'none';
     }
-    renderModifiers();
-    recalculateTotals();
-  }
 
-  function recalculateTotals() {
-    const dish = MENU_DATA[currentDishIndex];
-    let totals = dish.ingredients.reduce((acc, ing) => {
-      acc.grams += ing.grams;
-      acc.kcal += ing.kcal;
-      acc.p += ing.p;
-      acc.c += ing.c;
-      acc.f += ing.f;
-      return acc;
-    }, { grams: 0, kcal: 0, p: 0, c: 0, f: 0 });
+    function updateStageMode(dish) {
+      if (forcePhoto) {
+        showPhotoOnly(dish, 'Fotografie preparat');
+        togglePhotoBtn.textContent = 'Înapoi la 3D';
+      } else {
+        photoEl.style.display = 'none';
+        viewerEl.style.display = 'block';
+        badgeText.textContent = 'Model 3D Interactiv';
+        togglePhotoBtn.textContent = 'Vezi foto';
+        arHint.style.display = 'block';
+      }
+    }
 
-    activeModifiers.forEach(idx => {
-      const mod = dish.modifiers[idx];
-      totals.grams += mod.grams;
-      totals.kcal += mod.kcal;
-      totals.p += mod.p;
-      totals.c += mod.c;
-      totals.f += mod.f;
-    });
+    function selectDish(idx) {
+      currentIndex = idx;
+      forcePhoto = false;
+      activeMods.clear();
 
-    totals.grams = Math.max(50, Math.round(totals.grams));
-    totals.kcal = Math.max(50, Math.round(totals.kcal));
-    totals.p = Math.max(0, Math.round(totals.p));
-    totals.c = Math.max(0, Math.round(totals.c));
-    totals.f = Math.max(0, Math.round(totals.f));
+      document.querySelectorAll('.dish-tab').forEach((t, i) => {
+        t.classList.toggle('active', i === idx);
+      });
 
-    document.getElementById("totalKcal").textContent = totals.kcal;
-    document.getElementById("totalP").textContent = totals.p + "g";
-    document.getElementById("totalC").textContent = totals.c + "g";
-    document.getElementById("totalF").textContent = totals.f + "g";
-    document.getElementById("totalG").textContent = totals.grams + "g";
-    document.getElementById("weightBadge").textContent = totals.grams + "g";
+      const dish = MENU[idx];
+      viewerEl.poster = dish.img;
+      viewerEl.src = dish.glb;
+      photoEl.src = dish.img;
+      updateStageMode(dish);
 
-    const macroSum = (totals.p * 4) + (totals.c * 4) + (totals.f * 9) || 1;
-    document.getElementById("barP").style.width = ((totals.p * 4 / macroSum) * 100) + "%";
-    document.getElementById("barC").style.width = ((totals.c * 4 / macroSum) * 100) + "%";
-    document.getElementById("barF").style.width = ((totals.f * 9 / macroSum) * 100) + "%";
-  }
+      document.getElementById('dishTitle').textContent = dish.name;
+      document.getElementById('dishPrice').textContent = dish.price + ' lei';
+      document.getElementById('dishDesc').textContent = dish.desc;
 
-  // Efect subtil de adâncime la mișcarea mouse-ului / degetului
-  function setupParallax() {
-    const stage = document.getElementById("stage");
-    const img = document.getElementById("plateImg");
-    stage.addEventListener("mousemove", (e) => {
-      const rect = stage.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * -10;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-      img.style.transform = `scale(1.05) translate(${x}px, ${y}px)`;
-    });
-    stage.addEventListener("mouseleave", () => {
-      img.style.transform = "scale(1) translate(0, 0)";
-    });
-  }
+      const ingEl = document.getElementById('ingredientsList');
+      ingEl.innerHTML = dish.ingredients
+        .map(i => `<div class="ing-chip">${i.name} <span>(${i.grams})</span></div>`)
+        .join('');
 
-  function openARModal() { document.getElementById("arModal").classList.add("open"); }
-  function closeARModal() { document.getElementById("arModal").classList.remove("open"); }
+      const modEl = document.getElementById('modifiersList');
+      modEl.innerHTML = dish.modifiers
+        .map((m, mIdx) => `
+          <label class="mod-item">
+            <span>${m.label}</span>
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="mod-impact">${m.kcal > 0 ? '+' + m.kcal : m.kcal} kcal</span>
+              <input type="checkbox" data-mod="${mIdx}" />
+            </span>
+          </label>
+        `)
+        .join('');
 
-  init();
-</script>
+      modEl.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const mIdx = Number(e.target.dataset.mod);
+          if (e.target.checked) activeMods.add(mIdx);
+          else activeMods.delete(mIdx);
+          recalcMacros();
+        });
+      });
+
+      recalcMacros();
+    }
+
+    function recalcMacros() {
+      const dish = MENU[currentIndex];
+      let kcal = dish.kcal;
+      let p = dish.protein;
+      let c = dish.carbs;
+      let f = dish.fat;
+      let w = dish.weight;
+
+      activeMods.forEach(mIdx => {
+        const m = dish.modifiers[mIdx];
+        kcal += m.kcal;
+        p += m.p;
+        c += m.c;
+        f += m.f;
+        w += m.w;
+      });
+
+      kcal = Math.max(0, kcal);
+      p = Math.max(0, p);
+      c = Math.max(0, c);
+      f = Math.max(0, f);
+      w = Math.max(50, w);
+
+      document.getElementById('dishWeight').textContent = w + ' g';
+      document.getElementById('dishBaseKcal').textContent = kcal + ' kcal';
+      document.getElementById('calcKcal').textContent = kcal + ' kcal';
+      document.getElementById('calcProt').textContent = p + ' g';
+      document.getElementById('calcCarb').textContent = c + ' g';
+      document.getElementById('calcFat').textContent = f + ' g';
+    }
+
+    // Init
+    selectDish(0);
+  </script>
 </body>
 </html>
