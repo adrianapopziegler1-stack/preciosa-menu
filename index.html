@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Google Model-Viewer pentru 3D & AR nativ pe iOS si Android -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
@@ -22,7 +21,7 @@
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
       --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
+      --green-soft: rgba(52, 211, 153, 0.16);
       --blue: #60a5fa;
       --amber: #fbbf24;
       --rose: #fb7185;
@@ -50,7 +49,6 @@
       padding: 16px;
     }
 
-    /* Header */
     header {
       display: flex;
       align-items: center;
@@ -78,7 +76,6 @@
       margin-top: 4px;
     }
 
-    /* Diet Mode Toggle */
     .diet-toggle {
       display: flex;
       align-items: center;
@@ -135,7 +132,6 @@
       transform: translateX(16px);
     }
 
-    /* Dish Selector Tabs */
     .dish-tabs {
       display: flex;
       gap: 8px;
@@ -168,13 +164,12 @@
       color: var(--gold);
     }
 
-    /* Stage 3D / Photo */
     .stage-card {
       position: relative;
       background: radial-gradient(circle at 50% 45%, #2a2622 0%, #161412 100%);
       border: 1px solid var(--border);
       border-radius: 22px;
-      height: 340px;
+      height: 350px;
       overflow: hidden;
       margin-bottom: 16px;
     }
@@ -193,11 +188,25 @@
       display: none;
     }
 
-    .view-badge {
+    .top-badges {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(17, 16, 15, 0.78);
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .top-badges > * {
+      pointer-events: auto;
+    }
+
+    .view-badge {
+      background: rgba(17, 16, 15, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       color: var(--text);
@@ -208,7 +217,17 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      z-index: 5;
+    }
+
+    .kcal-pill-live {
+      background: rgba(16, 36, 28, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--green);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
     }
 
     .dot-live {
@@ -220,10 +239,7 @@
     }
 
     .photo-toggle-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(17, 16, 15, 0.78);
+      background: rgba(17, 16, 15, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       color: var(--text);
@@ -232,10 +248,8 @@
       padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      z-index: 5;
     }
 
-    /* Custom AR Button inside model-viewer */
     .ar-cta-btn {
       position: absolute;
       bottom: 14px;
@@ -270,7 +284,6 @@
       margin: -8px 0 16px;
     }
 
-    /* Dish Info Card */
     .info-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -304,18 +317,27 @@
     .dish-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 12px;
       color: var(--muted);
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .tag-pill {
       background: var(--surface-2);
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .tag-kcal {
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 700;
     }
 
     .dish-desc {
@@ -324,7 +346,6 @@
       margin-bottom: 14px;
     }
 
-    /* Ingredients Chips */
     .section-label {
       font-size: 11px;
       text-transform: uppercase;
@@ -354,7 +375,6 @@
       font-size: 11px;
     }
 
-    /* Fitness / Diet Panel */
     .diet-panel {
       display: none;
       background: var(--surface);
@@ -413,399 +433,4 @@
       margin-bottom: 2px;
     }
 
-    .macro-val.p { color: var(--blue); }
-    .macro-val.c { color: var(--amber); }
-    .macro-val.f { color: var(--rose); }
-
-    .macro-name {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Portion & Modifiers */
-    .modifiers-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .mod-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .mod-item input {
-      accent-color: var(--green);
-      width: 16px;
-      height: 16px;
-    }
-
-    .mod-impact {
-      font-size: 11px;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>PRECIOSA</h1>
-        <span>Meniu Interactiv • 3D & AR</span>
-      </div>
-      <button id="dietToggleBtn" class="diet-toggle" type="button" aria-pressed="false">
-        <span class="diet-toggle-label">Sală / Diet</span>
-        <span class="switch"></span>
-      </button>
-    </header>
-
-    <!-- Selector Preparate -->
-    <div class="dish-tabs" id="dishTabs"></div>
-
-    <!-- Scena 3D / AR -->
-    <div class="stage-card">
-      <div class="view-badge" id="viewBadge">
-        <span class="dot-live"></span>
-        <span id="badgeText">Model 3D Interactiv</span>
-      </div>
-      <button type="button" class="photo-toggle-btn" id="togglePhotoBtn">Vezi foto</button>
-
-      <model-viewer
-        id="dishViewer"
-        src="croissant-breakfast.glb"
-        poster="croissant-breakfast.jpeg"
-        alt="Preparat Preciosa 3D"
-        ar
-        ar-modes="webxr scene-viewer quick-look"
-        ar-scale="fixed"
-        camera-controls
-        auto-rotate
-        rotation-per-second="18deg"
-        shadow-intensity="1.1"
-        shadow-softness="0.8"
-        exposure="1.05"
-        environment-image="neutral"
-        camera-orbit="0deg 58deg auto"
-      >
-        <button slot="ar-button" class="ar-cta-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
-          Vezi farfuria pe masă (AR)
-        </button>
-      </model-viewer>
-
-      <img id="fallbackPhoto" class="fallback-photo" src="croissant-breakfast.jpeg" alt="Fotografie preparat" />
-    </div>
-    <p class="ar-hint" id="arHint">Rotește preparatul cu degetul • Apasă „Vezi farfuria pe masă” pentru camera AR</p>
-
-    <!-- Detalii Preparat -->
-    <div class="info-card">
-      <div class="dish-header">
-        <h2 class="dish-title" id="dishTitle">Croissant Breakfast</h2>
-        <div class="dish-price" id="dishPrice">38 lei</div>
-      </div>
-      <div class="dish-meta">
-        <span class="tag-pill" id="dishWeight">360 g</span>
-        <span id="dishBaseKcal">690 kcal</span>
-      </div>
-      <p class="dish-desc" id="dishDesc"></p>
-
-      <div class="section-label">Ingrediente & gramaje</div>
-      <div class="ingredients-list" id="ingredientsList"></div>
-    </div>
-
-    <!-- Panou Sală / Diet Mode -->
-    <div class="diet-panel">
-      <div class="diet-header">
-        <div class="diet-title">⚡ Valori Nutriționale & Personalizare</div>
-        <div class="kcal-badge" id="calcKcal">690 kcal</div>
-      </div>
-
-      <div class="macros-grid">
-        <div class="macro-box">
-          <div class="macro-val p" id="calcProt">31 g</div>
-          <div class="macro-name">Proteine</div>
-        </div>
-        <div class="macro-box">
-          <div class="macro-val c" id="calcCarb">44 g</div>
-          <div class="macro-name">Carbohidrați</div>
-        </div>
-        <div class="macro-box">
-          <div class="macro-val f" id="calcFat">42 g</div>
-          <div class="macro-name">Grăsimi</div>
-        </div>
-      </div>
-
-      <div class="section-label">Ajustează porția (recalculare live)</div>
-      <div class="modifiers-list" id="modifiersList"></div>
-    </div>
-  </div>
-
-  <script>
-    const MENU = [
-      {
-        id: 'croissant-breakfast',
-        name: 'Croissant Breakfast',
-        price: 38,
-        weight: 360,
-        kcal: 690,
-        protein: 31,
-        carbs: 44,
-        fat: 42,
-        glb: 'croissant-breakfast.glb',
-        img: 'croissant-breakfast.jpeg',
-        desc: 'Croissant proaspăt cu unt umplut cu omletă cremoasă și roșii cherry, servit alături de șuncă presată rumenită la grătar, spumă fină de brânză și salată valeriană.',
-        ingredients: [
-          { name: 'Croissant cu unt', grams: '95g' },
-          { name: 'Omletă din 2 ouă', grams: '110g' },
-          { name: 'Șuncă la grătar', grams: '75g' },
-          { name: 'Spumă brânză & sos', grams: '40g' },
-          { name: 'Roșii cherry & valeriană', grams: '40g' }
-        ],
-        modifiers: [
-          { label: 'Fără sos olandez / spumă brânză', kcal: -140, p: -2, c: -2, f: -14, w: -35 },
-          { label: '+1 Ou extra (omletă)', kcal: 80, p: 7, c: 1, f: 5, w: 55 },
-          { label: 'Fără croissant (varianta Low-Carb)', kcal: -320, p: -7, c: -38, f: -16, w: -95 }
-        ]
-      },
-      {
-        id: 'omleta-preciosa',
-        name: 'Omletă Preciosa',
-        price: 34,
-        weight: 340,
-        kcal: 610,
-        protein: 34,
-        carbs: 28,
-        fat: 39,
-        glb: 'omleta-preciosa.glb',
-        img: 'omleta-preciosa.jpeg',
-        desc: 'Omletă pufoasă din 3 ouă de casă, brânză maturată rasă, prosciutto crudo, roșii cherry coapte, rucola proaspătă și pâine artizanală prăjită.',
-        ingredients: [
-          { name: 'Ouă de casă (3 buc)', grams: '165g' },
-          { name: 'Prosciutto crudo', grams: '45g' },
-          { name: 'Brânză maturată', grams: '40g' },
-          { name: 'Pâine artizanală', grams: '50g' },
-          { name: 'Roșii cherry & verdețuri', grams: '40g' }
-        ],
-        modifiers: [
-          { label: 'Fără pâine artizanală', kcal: -130, p: -4, c: -24, f: -1, w: -50 },
-          { label: 'Doar albușuri (4 albușuri)', kcal: -150, p: 2, c: 0, f: -16, w: -20 },
-          { label: '+30g Prosciutto extra', kcal: 75, p: 8, c: 0, f: 5, w: 30 }
-        ]
-      },
-      {
-        id: 'omleta-taraneasca',
-        name: 'Omletă Țărănească',
-        price: 32,
-        weight: 380,
-        kcal: 740,
-        protein: 36,
-        carbs: 34,
-        fat: 50,
-        glb: 'omleta-taraneasca.glb',
-        img: 'omleta-taraneasca.jpeg',
-        desc: 'Rețetă tradițională sățioasă din 3 ouă, bacon crocant, cârnăciori afumați, ceapă roșie caramelizată, ardei gras și telemea proaspătă.',
-        ingredients: [
-          { name: 'Ouă (3 buc)', grams: '165g' },
-          { name: 'Bacon & cârnăciori', grams: '85g' },
-          { name: 'Telemea de vacă', grams: '45g' },
-          { name: 'Ceapă roșie & ardei', grams: '45g' },
-          { name: 'Pâine de casă', grams: '40g' }
-        ],
-        modifiers: [
-          { label: 'Fără pâine de casă', kcal: -110, p: -3, c: -21, f: -1, w: -40 },
-          { label: 'Fără telemea', kcal: -115, p: -7, c: -1, f: -9, w: -45 }
-        ]
-      },
-      {
-        id: 'mic-dejun-rustic',
-        name: 'Mic Dejun Rustic',
-        price: 36,
-        weight: 410,
-        kcal: 820,
-        protein: 38,
-        carbs: 48,
-        fat: 52,
-        glb: 'mic-dejun-rustic.glb',
-        img: 'mic-dejun-rustic.jpeg',
-        desc: 'Platou complet cu ochiuri la tigaie, cârnăciori de casă rumeniți, cartofi prăjiți aurii, roșii proaspete și telemea rasă.',
-        ingredients: [
-          { name: 'Ouă ochiuri (2 buc)', grams: '110g' },
-          { name: 'Cârnăciori de casă', grams: '100g' },
-          { name: 'Cartofi prăjiți', grams: '110g' },
-          { name: 'Roșii proaspete', grams: '60g' },
-          { name: 'Telemea rasă', grams: '30g' }
-        ],
-        modifiers: [
-          { label: 'Fără cartofi prăjiți (înlocuit cu roșii)', kcal: -290, p: -3, c: -36, f: -14, w: -50 },
-          { label: '+1 Ou ochi extra', kcal: 90, p: 6, c: 1, f: 7, w: 55 }
-        ]
-      }
-    ];
-
-    let currentIndex = 0;
-    let forcePhoto = false;
-    let activeMods = new Set();
-
-    const tabsEl = document.getElementById('dishTabs');
-    const viewerEl = document.getElementById('dishViewer');
-    const photoEl = document.getElementById('fallbackPhoto');
-    const togglePhotoBtn = document.getElementById('togglePhotoBtn');
-    const badgeText = document.getElementById('badgeText');
-    const arHint = document.getElementById('arHint');
-
-    // Render Tabs
-    MENU.forEach((dish, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'dish-tab' + (idx === 0 ? ' active' : '');
-      btn.textContent = dish.name;
-      btn.addEventListener('click', () => selectDish(idx));
-      tabsEl.appendChild(btn);
-    });
-
-    // Diet mode toggle
-    const dietToggleBtn = document.getElementById('dietToggleBtn');
-    dietToggleBtn.addEventListener('click', () => {
-      const active = document.body.classList.toggle('diet-mode');
-      dietToggleBtn.classList.toggle('active', active);
-      dietToggleBtn.setAttribute('aria-pressed', active);
-    });
-
-    // Toggle 3D / Photo manually
-    togglePhotoBtn.addEventListener('click', () => {
-      forcePhoto = !forcePhoto;
-      updateStageMode(MENU[currentIndex]);
-    });
-
-    // Automatic fallback if .glb file doesn't exist yet on GitHub
-    viewerEl.addEventListener('error', () => {
-      showPhotoOnly(MENU[currentIndex], 'Fotografie preparat');
-    });
-
-    viewerEl.addEventListener('load', () => {
-      if (!forcePhoto) {
-        viewerEl.style.display = 'block';
-        photoEl.style.display = 'none';
-        badgeText.textContent = 'Model 3D Interactiv';
-        togglePhotoBtn.textContent = 'Vezi foto';
-        arHint.style.display = 'block';
-      }
-    });
-
-    function showPhotoOnly(dish, label) {
-      viewerEl.style.display = 'none';
-      photoEl.src = dish.img;
-      photoEl.style.display = 'block';
-      badgeText.textContent = label;
-      arHint.style.display = 'none';
-    }
-
-    function updateStageMode(dish) {
-      if (forcePhoto) {
-        showPhotoOnly(dish, 'Fotografie preparat');
-        togglePhotoBtn.textContent = 'Înapoi la 3D';
-      } else {
-        photoEl.style.display = 'none';
-        viewerEl.style.display = 'block';
-        badgeText.textContent = 'Model 3D Interactiv';
-        togglePhotoBtn.textContent = 'Vezi foto';
-        arHint.style.display = 'block';
-      }
-    }
-
-    function selectDish(idx) {
-      currentIndex = idx;
-      forcePhoto = false;
-      activeMods.clear();
-
-      document.querySelectorAll('.dish-tab').forEach((t, i) => {
-        t.classList.toggle('active', i === idx);
-      });
-
-      const dish = MENU[idx];
-      viewerEl.poster = dish.img;
-      viewerEl.src = dish.glb;
-      photoEl.src = dish.img;
-      updateStageMode(dish);
-
-      document.getElementById('dishTitle').textContent = dish.name;
-      document.getElementById('dishPrice').textContent = dish.price + ' lei';
-      document.getElementById('dishDesc').textContent = dish.desc;
-
-      const ingEl = document.getElementById('ingredientsList');
-      ingEl.innerHTML = dish.ingredients
-        .map(i => `<div class="ing-chip">${i.name} <span>(${i.grams})</span></div>`)
-        .join('');
-
-      const modEl = document.getElementById('modifiersList');
-      modEl.innerHTML = dish.modifiers
-        .map((m, mIdx) => `
-          <label class="mod-item">
-            <span>${m.label}</span>
-            <span style="display:flex;align-items:center;gap:8px;">
-              <span class="mod-impact">${m.kcal > 0 ? '+' + m.kcal : m.kcal} kcal</span>
-              <input type="checkbox" data-mod="${mIdx}" />
-            </span>
-          </label>
-        `)
-        .join('');
-
-      modEl.querySelectorAll('input').forEach(inp => {
-        inp.addEventListener('change', (e) => {
-          const mIdx = Number(e.target.dataset.mod);
-          if (e.target.checked) activeMods.add(mIdx);
-          else activeMods.delete(mIdx);
-          recalcMacros();
-        });
-      });
-
-      recalcMacros();
-    }
-
-    function recalcMacros() {
-      const dish = MENU[currentIndex];
-      let kcal = dish.kcal;
-      let p = dish.protein;
-      let c = dish.carbs;
-      let f = dish.fat;
-      let w = dish.weight;
-
-      activeMods.forEach(mIdx => {
-        const m = dish.modifiers[mIdx];
-        kcal += m.kcal;
-        p += m.p;
-        c += m.c;
-        f += m.f;
-        w += m.w;
-      });
-
-      kcal = Math.max(0, kcal);
-      p = Math.max(0, p);
-      c = Math.max(0, c);
-      f = Math.max(0, f);
-      w = Math.max(50, w);
-
-      document.getElementById('dishWeight').textContent = w + ' g';
-      document.getElementById('dishBaseKcal').textContent = kcal + ' kcal';
-      document.getElementById('calcKcal').textContent = kcal + ' kcal';
-      document.getElementById('calcProt').textContent = p + ' g';
-      document.getElementById('calcCarb').textContent = c + ' g';
-      document.getElementById('calcFat').textContent = f + ' g';
-    }
-
-    // Init
-    selectDish(0);
-  </script>
-</body>
-</html>
+    .macro-val.p { color
